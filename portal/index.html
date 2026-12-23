@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Portal | White Label CFO</title>
+<meta name="description" content="One private login for your KPI dashboard, files, messages and invoices, with CFO support behind it. See the White Label CFO client portal.">
+<meta name="theme-color" content="#111111">
+<link rel="canonical" href="https://www.whitelabelcfo.com/portal/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="See the White Label CFO client portal">
+<meta property="og:description" content="One private login for your KPI dashboard, files, messages and invoices.">
+<meta property="og:url" content="https://www.whitelabelcfo.com/portal/">
+
+<!--
+  SCREENSHOTS
+  Save these four files in the same folder as this page (/portal/):
+    dashboard.png   messages.png   files.png   invoices.png
+  Until a file is there, a preview shows a labeled placeholder and the
+  live site (whitelabelcfo.com) hides that picture.
+  Use a demo client with made-up data. Never show a real client's numbers.
+-->
+
+<style>
+@font-face{font-family:Oswald;font-weight:600;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/files/oswald-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/files/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/files/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+
+:root{--ink:#111;--body:#444;--line:#d6d6d6;--soft:#f3f3f3;--head:Oswald,"Arial Narrow",Impact,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--body);font:400 1.0625rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+h1,h2,h3{font-family:var(--head);font-weight:600;color:var(--ink);text-transform:uppercase;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,11vw,5rem);line-height:1.08}
+h2{font-size:clamp(1.9rem,7vw,3rem);line-height:1.15}
+h3{font-size:1.4rem;line-height:1.25}
+p{margin:12px 0 0;max-width:60ch}
+a{color:inherit}
+:focus-visible{outline:3px solid #767676;outline-offset:3px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:2}
+
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:16px;padding-bottom:16px}
+.logo{font:600 1.15rem/1 var(--head);color:var(--ink);text-decoration:none;text-transform:uppercase;white-space:nowrap;border:4px solid var(--ink);padding:8px 12px 9px}
+.login{font-weight:600;color:var(--ink);padding:10px 0;white-space:nowrap}
+
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-block;font-weight:600;line-height:1.3;text-align:center;text-decoration:none;padding:14px 22px;border:3px solid var(--ink);background:var(--ink);color:#fff}
+.btn:hover{background:#333;border-color:#333}
+.btn.alt{background:#fff;color:var(--ink)}
+.btn.alt:hover{background:var(--soft);border-color:var(--ink)}
+
+.hero{padding-top:36px}
+.hero p{font-size:1.2rem}
+
+.shot{margin:0;border:6px solid var(--ink);background:var(--soft)}
+.shot a,.shot img{display:block;width:100%}
+.shot img{height:auto}
+.shot .ph{display:none}
+.shot.missing a{display:none}
+.shot.missing .ph{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:200px;padding:20px;color:var(--body)}
+.shot.missing .ph b{color:var(--ink)}
+.live .shot.missing{display:none}
+.hero .shot{margin-top:40px}
+.hero .shot.missing .ph{min-height:260px}
+
+.inside{border-top:1px solid var(--line)}
+.grid{display:grid;gap:40px;margin-top:36px}
+.item{border-top:4px solid var(--ink);padding-top:16px}
+.item .shot{margin-top:20px}
+.note{margin-top:36px}
+
+.split{display:grid}
+.side{padding:56px 20px}
+.side.dark{background:var(--ink);color:#d9d9d9}
+.side.light{background:var(--soft)}
+.dark h2,.dark h3,.dark strong{color:#fff}
+.light strong{color:var(--ink)}
+.who{font-weight:600;margin:0 0 10px}
+.side h3{margin-top:30px}
+.side ul{margin:16px 0 0;padding-left:20px}
+.side li{margin-top:6px}
+.dark .btn{background:#fff;border-color:#fff;color:var(--ink)}
+.dark .btn:hover{background:#ddd;border-color:#ddd}
+
+.reach{margin-top:26px}
+.reach a{color:var(--ink);font-weight:600;display:inline-block;padding:6px 0}
+footer{border-top:1px solid var(--line);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:22px;padding-bottom:28px}
+
+@media(max-width:560px){.btn{width:100%}}
+@media(min-width:800px){
+  section{padding:88px 0}
+  .hero{padding-top:64px}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .split{grid-template-columns:1fr 1fr}
+  .side{padding:88px 56px}
+  .side>div{max-width:504px}
+  .side.dark{padding-left:20px}
+  .side.dark>div{margin-left:auto;max-width:484px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>
+if(/(^|\.)whitelabelcfo\.com$/.test(location.hostname))document.documentElement.className='live';
+function noShot(img){img.closest('.shot').classList.add('missing')}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="https://www.whitelabelcfo.com/">White Label CFO</a>
+    <a class="login" href="https://app.whitelabelcfo.com">Client login</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Your numbers and your CFO, in one login</h1>
+      <p>White Label CFO clients get a private online portal. Check your key numbers, send a file, ask a question or pay an invoice, all in the same place.</p>
+      <div class="btns">
+        <a class="btn" href="#talk">Request a conversation</a>
+        <a class="btn alt" href="#inside">See what's inside</a>
+      </div>
+      <figure class="shot">
+        <a href="/portal/dashboard.png"><img src="/portal/dashboard.png" alt="KPI dashboard in the White Label CFO client portal, shown with sample data" onerror="noShot(this)"></a>
+        <div class="ph"><b>Dashboard screenshot goes here</b>dashboard.png</div>
+      </figure>
+      <!-- To use a short demo video instead, replace the <figure> above with:
+      <figure class="shot"><video src="/portal/demo.mp4" poster="/portal/dashboard.png" controls muted playsinline preload="metadata" style="display:block;width:100%"></video></figure>
+      -->
+    </div>
+  </section>
+
+  <section class="inside" id="inside">
+    <div class="wrap">
+      <h2>What you get when you log in</h2>
+      <p>You land on your KPI dashboard: the measures that matter to your business, shown as charts you can read at a glance. From there, everything else is a click away.</p>
+      <div class="grid">
+        <div class="item">
+          <h3>Messages</h3>
+          <p>Ask about a number while you're looking at it. Your questions and our answers stay together in the portal.</p>
+          <figure class="shot">
+            <a href="/portal/messages.png"><img src="/portal/messages.png" alt="Messages screen in the client portal, shown with sample data" loading="lazy" onerror="noShot(this)"></a>
+            <div class="ph"><b>Messages screenshot goes here</b>messages.png</div>
+          </figure>
+        </div>
+        <div class="item">
+          <h3>Files</h3>
+          <p>Send us statements and records, and find the files we've shared with you, without digging through email.</p>
+          <figure class="shot">
+            <a href="/portal/files.png"><img src="/portal/files.png" alt="Files screen in the client portal, shown with sample data" loading="lazy" onerror="noShot(this)"></a>
+            <div class="ph"><b>Files screenshot goes here</b>files.png</div>
+          </figure>
+        </div>
+        <div class="item">
+          <h3>Invoices</h3>
+          <p>See what you've been billed and pay it online, in the same place you do everything else with us.</p>
+          <figure class="shot">
+            <a href="/portal/invoices.png"><img src="/portal/invoices.png" alt="Invoices screen in the client portal, shown with sample data" loading="lazy" onerror="noShot(this)"></a>
+            <div class="ph"><b>Invoices screenshot goes here</b>invoices.png</div>
+          </figure>
+        </div>
+      </div>
+      <p class="note">You can manage your account and its users yourself. Log in with a password, or have a one-click login link emailed to you.</p>
+    </div>
+  </section>
+
+  <div class="split">
+    <div class="side dark" id="owners">
+      <div>
+        <p class="who">For business owners</p>
+        <h2>Know your numbers. Make your next move with confidence.</h2>
+        <p>The portal comes with Micro CFO support: a finance professional who works through the numbers with you, without the cost of a full-time hire. We can help with:</p>
+        <ul>
+          <li>Cash flow</li>
+          <li>Financial reporting</li>
+          <li>Pricing and margins</li>
+          <li>Budgets and forecasts</li>
+        </ul>
+        <div class="btns"><a class="btn" href="https://www.whitelabelcfo.com/microCFO/">More about Micro CFO</a></div>
+      </div>
+    </div>
+    <div class="side light" id="partners">
+      <div>
+        <p class="who">For bookkeepers, CPA firms and other professional services</p>
+        <h2>Your brand. Our CFO work.</h2>
+        <p>Offer your clients CFO and FP&amp;A support without hiring for it. Choose how we work together:</p>
+        <h3>White-label</h3>
+        <p>We do the work under your brand, and your clients stay yours. The portal carries the White Label CFO name, so we agree up front whether your client uses it or everything reaches them through you.</p>
+        <h3>Direct referral</h3>
+        <p>You make the introduction and we take it from there. Your client gets their own portal login, and you earn a referral fee once they sign and pay.</p>
+        <div class="btns"><a class="btn" href="https://www.whitelabelcfo.com/#partners">Compare partner options</a></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="talk">
+    <div class="wrap">
+      <h2>Request a conversation</h2>
+      <p>Pick a time for a 15-minute intro call, or send us a few details and we'll follow up. We'll talk about what you need and show you around the portal.</p>
+      <div class="btns">
+        <a class="btn" href="https://www.whitelabelcfo.com/microCFO/#contact">I own a business</a>
+        <a class="btn" href="https://www.whitelabelcfo.com/#contact">I serve business clients</a>
+      </div>
+      <p class="reach">Prefer to reach out directly?<br>
+        Call <a href="tel:+13868453800">386-845-3800</a><br>
+        Email <a href="mailto:info@whitelabelcfo.com?subject=Client%20portal">info@whitelabelcfo.com</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; White Label CFO, DeBary, FL</span>
+    <a href="https://www.whitelabelcfo.com/">whitelabelcfo.com</a>
+  </div>
+</footer>
+</body>
+</html>
