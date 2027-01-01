@@ -1,21 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5J0QXZF5S"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Q5J0QXZF5S');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Client Portal | White Label CFO</title>
-<meta name="description" content="One private login for your KPI dashboard, files, messages and invoices, with CFO support behind it. See the White Label CFO client portal.">
+<meta name="description" content="One private login for your KPI dashboard, files and messages, with CFO support behind it. See the White Label CFO client portal.">
 <meta name="theme-color" content="#111111">
 <link rel="canonical" href="https://www.whitelabelcfo.com/portal/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="See the White Label CFO client portal">
-<meta property="og:description" content="One private login for your KPI dashboard, files, messages and invoices.">
+<meta property="og:description" content="One private login for your KPI dashboard, files and messages.">
 <meta property="og:url" content="https://www.whitelabelcfo.com/portal/">
 
 <!--
   SCREENSHOTS
-  Save these four files in the same folder as this page (/portal/):
-    dashboard.png   messages.png   files.png   invoices.png
+  Save these files in the same folder as this page (/portal/):
+    dashboard.png   financeglance.png   messages.png   files.png   jim.jpg (your photo)
   Until a file is there, a preview shows a labeled placeholder and the
   live site (whitelabelcfo.com) hides that picture.
   Use a demo client with made-up data. Never show a real client's numbers.
@@ -70,7 +78,12 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .grid{display:grid;gap:40px;margin-top:36px}
 .item{border-top:4px solid var(--ink);padding-top:16px}
 .item .shot{margin-top:20px}
-.note{margin-top:36px}
+
+.about{border-top:1px solid var(--line)}
+.about .wrap{display:grid;gap:32px}
+.about .shot{max-width:360px}
+.about .shot img{aspect-ratio:4/5;object-fit:cover}
+.name{color:var(--ink);font-weight:600}
 
 .split{display:grid}
 .side{padding:56px 20px}
@@ -95,6 +108,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   section{padding:88px 0}
   .hero{padding-top:64px}
   .grid{grid-template-columns:repeat(3,1fr)}
+  .about .wrap{grid-template-columns:auto 1fr;gap:64px;align-items:center}
+  .about .shot{width:360px}
   .split{grid-template-columns:1fr 1fr}
   .side{padding:88px 56px}
   .side>div{max-width:504px}
@@ -123,7 +138,7 @@ function noShot(img){img.closest('.shot').classList.add('missing')}
   <section class="hero">
     <div class="wrap">
       <h1>Your numbers and your CFO, in one login</h1>
-      <p>White Label CFO clients get a private online portal. Check your key numbers, send a file, ask a question or pay an invoice, all in the same place.</p>
+      <p>White Label CFO clients get a private online portal. Check your key numbers, send a file or ask a question, all in the same place.</p>
       <div class="btns">
         <a class="btn" href="#talk">Request a conversation</a>
         <a class="btn alt" href="#inside">See what's inside</a>
@@ -144,6 +159,14 @@ function noShot(img){img.closest('.shot').classList.add('missing')}
       <p>You land on your KPI dashboard: the measures that matter to your business, shown as charts you can read at a glance. From there, everything else is a click away.</p>
       <div class="grid">
         <div class="item">
+          <h3>Finances at a glance</h3>
+          <p>See your key numbers as charts, so you can spot what changed without working through a spreadsheet.</p>
+          <figure class="shot">
+            <a href="/portal/financeglance.png"><img src="/portal/financeglance.png" alt="Finances at a glance in the client portal, shown with sample data" loading="lazy" onerror="noShot(this)"></a>
+            <div class="ph"><b>Finances at a glance screenshot goes here</b>financeglance.png</div>
+          </figure>
+        </div>
+        <div class="item">
           <h3>Messages</h3>
           <p>Ask about a number while you're looking at it. Your questions and our answers stay together in the portal.</p>
           <figure class="shot">
@@ -159,16 +182,25 @@ function noShot(img){img.closest('.shot').classList.add('missing')}
             <div class="ph"><b>Files screenshot goes here</b>files.png</div>
           </figure>
         </div>
-        <div class="item">
-          <h3>Invoices</h3>
-          <p>See what you've been billed and pay it online, in the same place you do everything else with us.</p>
-          <figure class="shot">
-            <a href="/portal/invoices.png"><img src="/portal/invoices.png" alt="Invoices screen in the client portal, shown with sample data" loading="lazy" onerror="noShot(this)"></a>
-            <div class="ph"><b>Invoices screenshot goes here</b>invoices.png</div>
-          </figure>
-        </div>
       </div>
-      <p class="note">You can manage your account and its users yourself. Log in with a password, or have a one-click login link emailed to you.</p>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <figure class="shot">
+        <img src="/portal/jim.jpg" alt="Jim Pappalardo, founder of White Label CFO" onerror="noShot(this);this.remove()">
+        <div class="ph"><b>Your photo goes here</b>jim.jpg</div>
+      </figure>
+      <div>
+        <h2>Expertise behind the dashboard</h2>
+        <p class="name">Jim Pappalardo, Founder</p>
+        <p>A dashboard can show you that margins dropped. It takes experience to work out why, and what to do about it.</p>
+        <p>I bring 13 years in financial planning and analysis, including Fortune 500 and private equity experience. I specialize in healthcare, construction and professional services. For one client, I found a strategy to keep more customers and increase revenue, worth $60,000 a year.</p>
+        <p>You don't need a finance background to work with me. I've coached clinicians, insurance agents, construction managers and attorneys on ways to make their businesses more profitable.</p>
+        <p>I started White Label CFO because good financial analysis is powerful for a small business, and it doesn't take a full-time CFO to deliver it.</p>
+        <p>I hold an MBA and a Master of Accountancy, and I live and work in DeBary. When you message us through the portal, I'm the one who answers.</p>
+      </div>
     </div>
   </section>
 
